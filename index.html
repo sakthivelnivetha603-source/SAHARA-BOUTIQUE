@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahara Boutique — Curated Sarees, Kurtis, Lehengas &amp; Western Dresses</title>
+  <meta
+    name="description"
+    content="Discover Sahara Boutique — an elegant pastel fashion house offering handpicked Sarees, Kurtis, Lehengas, and Western Dresses crafted for timeless grace."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcement">
+    <p>
+      Complimentary Shipping on Orders Over ₹2,999
+      <span class="dot" aria-hidden="true">•</span>
+      Pastel Festive Edit 2026
+      <span class="dot" aria-hidden="true">•</span>
+      <span class="announcement-note">Demo Store — Sample Prices Only</span>
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Sahara Boutique Home">
+        <span class="brand-monogram" aria-hidden="true">S</span>
+        <span class="brand-text">
+          <span class="brand-name">Sahara Boutique</span>
+          <span class="brand-tagline">Atelier &amp; Couture</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#collections" class="nav-link" data-section="collections">Collections</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="searchToggleBtn"
+          aria-label="Search collections"
+          title="Search collections"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="wishlistToggleBtn"
+          aria-label="Open saved wishlist"
+          title="Wishlist"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+          </svg>
+          <span class="badge-count" id="wishlistCount" hidden>0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn cart-trigger"
+          id="cartToggleBtn"
+          aria-label="Open shopping bag"
+          title="Shopping Bag"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container search-panel-inner">
+        <svg class="search-panel-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          id="headerSearchInput"
+          class="search-input"
+          placeholder="Search sarees, chikankari kurtis, lehengas, satin dresses..."
+          aria-label="Search products"
+        />
+        <button type="button" class="btn-link" id="searchCloseBtn">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileDrawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="brand-name">Sahara Boutique</span>
+      <button type="button" class="icon-btn" id="mobileDrawerClose" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#collections" class="mobile-nav-link">Collections</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </nav>
+    <div class="mobile-nav-categories">
+      <p class="eyebrow-sm">Shop by Category</p>
+      <button type="button" class="mobile-cat-btn" data-category="Sarees">Sarees</button>
+      <button type="button" class="mobile-cat-btn" data-category="Kurtis">Kurtis</button>
+      <button type="button" class="mobile-cat-btn" data-category="Lehengas">Lehengas</button>
+      <button type="button" class="mobile-cat-btn" data-category="Western Dresses">Western Dresses</button>
+      <button type="button" class="mobile-cat-btn" data-category="Anarkali Suits">Anarkali Suits</button>
+      <button type="button" class="mobile-cat-btn" data-category="Bridal & Festive">Bridal &amp; Festive</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-label="Welcome to Sahara Boutique">
+      <div class="hero-media" aria-hidden="true">
+        <img src="images/hero-boutique.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <span class="pill-eyebrow">New Pastel Collection · 2026</span>
+          <h1 class="hero-title">
+            Timeless Grace in Every <em>Pastel</em> Drape
+          </h1>
+          <p class="hero-subtitle">
+            Curated Sarees, handcrafted Kurtis, dreamy Lehengas, and modern Western Dresses—thoughtfully designed in delicate blush, ivory, and petal hues for every cherished moment.
+          </p>
+          <div class="hero-ctas">
+            <a href="#collections" class="btn btn-primary" id="heroShopBtn">
+              Explore Collections
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#about" class="btn btn-outline">Our Story</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <span class="highlight-dot" aria-hidden="true"></span>
+              Handpicked Fabrics
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-dot" aria-hidden="true"></span>
+              Artisan Craftsmanship
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-dot" aria-hidden="true"></span>
+              Easy Demo Checkout
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Categories Showcase -->
+    <section class="categories-section section-pad" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Signature Edits</span>
+          <h2 class="section-title" id="categoriesHeading">Shop by Category</h2>
+          <p class="section-subtitle">
+            From heirloom silk drapes to effortless evening silhouettes, discover pieces tailored to elevate your wardrobe.
+          </p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections & Product Catalog Section -->
+    <section class="collections-section section-pad" id="collections" aria-labelledby="collectionsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">The Lookbook</span>
+          <h2 class="section-title" id="collectionsHeading">Our Collections</h2>
+          <p class="section-subtitle">
+            Browse our curated sample pieces. Click <strong>Details</strong> for fabric notes and sizing, or <strong>Add to Bag</strong> to try the shopping flow.
+          </p>
+        </div>
+
+        <!-- Category Filter Bar & Sort -->
+        <div class="catalog-toolbar reveal">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter products by category">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-category="All">All</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="Sarees">Sarees</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="Kurtis">Kurtis</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="Lehengas">Lehengas</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="Western Dresses">Western Dresses</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="Anarkali Suits">Anarkali Suits</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="Bridal & Festive">Bridal &amp; Festive</button>
+          </div>
+
+          <div class="toolbar-meta">
+            <span class="result-count" id="resultCount">Showing 6 styles</span>
+            <label class="sort-wrap" for="sortSelect">
+              <span class="sr-only">Sort products</span>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Search Indicator -->
+        <div class="active-search-pill" id="activeSearchBar" hidden>
+          <span>Showing results for "<strong id="activeSearchQuery"></strong>"</span>
+          <button type="button" class="clear-search-btn" id="clearSearchBtn">Clear search</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">No matching pieces found</p>
+          <p class="empty-desc">Try choosing a different category or clearing your search filter.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">View All Pieces</button>
+        </div>
+
+        <!-- Price Details Summary Table -->
+        <div class="price-guide-card reveal" id="priceGuide" aria-labelledby="priceGuideHeading">
+          <div class="price-guide-head">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.25rem;">Transparent Pricing</span>
+              <h3 id="priceGuideHeading">Complete Price Details</h3>
+            </div>
+            <p class="price-guide-note">Sample INR prices inclusive of demo taxes · Free shipping on orders ₹2,999+</p>
+          </div>
+          <div class="price-table-wrap">
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>MRP</th>
+                  <th>Discount</th>
+                  <th>Offer Price</th>
+                  <th>Shipping</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="priceGuideBody">
+                <!-- Rendered dynamically by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section section-pad" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-arch-frame">
+            <img
+              src="images/about-atelier.jpg"
+              alt="Inside Sahara Boutique sunlit pastel atelier displaying draped silk sarees and embroidered couture"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-float-card">
+            <span class="float-stat">500+</span>
+            <span class="float-label">Curated Pastel Silhouettes</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <span class="eyebrow">Our Story</span>
+          <h2 class="section-title" id="aboutHeading">Crafted With Softness, Made to Celebrate You</h2>
+          <p class="about-lead">
+            Founded with a love for delicate hues and enduring artistry, <strong>Sahara Boutique</strong> brings together India’s rich weaving traditions and contemporary feminine tailoring under one calm, joyful roof.
+          </p>
+          <p class="about-body">
+            Every saree, kurti, lehenga, and western dress in our collection is thoughtfully chosen for breathable natural fabrics, gentle pastel palettes, and flattering silhouettes—whether you are dressing for a sunlit wedding brunch, an intimate festive gathering, or an effortless evening out.
+          </p>
+
+          <div class="values-list">
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7Z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Artisanal Heritage</h3>
+                <p>Handpicked zari, chikankari, and pearl embroidery celebrating skilled makers.</p>
+              </div>
+            </div>
+
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Refined Comfort</h3>
+                <p>Featherlight mulmul, silk blends, and soft linings made for all-day grace.</p>
+              </div>
+            </div>
+
+            <div class="value-item">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Personal Styling</h3>
+                <p>Thoughtful sizing guidance and boutique care notes tailored to every piece.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a href="#collections" class="btn btn-primary">Shop Our Edit</a>
+            <a href="#contact" class="btn btn-outline">Book a Styling Chat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Love / Testimonials Strip -->
+    <section class="testimonials-section section-pad-sm" aria-labelledby="testimonialsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Kind Words</span>
+          <h2 class="section-title" id="testimonialsHeading">Loved by Our Guests</h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="contact-section section-pad" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Get in Touch</span>
+          <h2 class="section-title" id="contactHeading">Visit or Message Us</h2>
+          <p class="section-subtitle">
+            Have a question about sizing, custom pastel pairings, or styling advice? Our boutique stylists would love to hear from you.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Boutique Info Card -->
+          <div class="contact-info-card reveal">
+            <h3>Sahara Boutique Studio</h3>
+            <p class="contact-info-intro">
+              Drop by for a relaxed browse over rose tea, or reach out online anytime.
+            </p>
+
+            <div class="contact-detail-list">
+              <div class="contact-detail">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Boutique Address</strong>
+                  <p>24 Blossom Lane, Rose Garden District, Bengaluru 560001</p>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Phone &amp; WhatsApp</strong>
+                  <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Email</strong>
+                  <p><a href="mailto:hello@sahara-boutique.example">hello@sahara-boutique.example</a></p>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Opening Hours</strong>
+                  <p>Tue – Sun: 10:30 AM – 8:00 PM (Mon Closed)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <span class="eyebrow-sm">Follow Along</span>
+              <div class="social-links">
+                <a href="#contact" class="social-btn" data-social="Instagram" aria-label="Instagram">IG</a>
+                <a href="#contact" class="social-btn" data-social="Pinterest" aria-label="Pinterest">PT</a>
+                <a href="#contact" class="social-btn" data-social="Facebook" aria-label="Facebook">FB</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form class="contact-form-card reveal" id="contactForm" novalidate>
+            <h3>Send Us a Note</h3>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contactName">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="contactName" name="name" placeholder="e.g. Aisha Verma" required />
+                <span class="field-error" id="errName"></span>
+              </div>
+              <div class="field">
+                <label for="contactEmail">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+                <span class="field-error" id="errEmail"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contactPhone">Phone (Optional)</label>
+                <input type="tel" id="contactPhone" name="phone" placeholder="+91 98765 00000" />
+              </div>
+              <div class="field">
+                <label for="contactSubject">Topic</label>
+                <select id="contactSubject" name="subject">
+                  <option value="Styling Advice">Styling Advice</option>
+                  <option value="Sizing & Fit">Sizing &amp; Fit</option>
+                  <option value="Product Inquiry">Product Inquiry</option>
+                  <option value="Bridal / Festive Edit">Bridal &amp; Festive Edit</option>
+                  <option value="General Hello">General Hello</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contactMessage">Message <span aria-hidden="true">*</span></label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="4"
+                placeholder="Tell us which style or occasion you're shopping for..."
+                required
+              ></textarea>
+              <span class="field-error" id="errMessage"></span>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <span class="form-disclaimer">Sample demo form — messages are simulated locally.</span>
+            </div>
+
+            <div class="form-success" id="contactSuccess" role="status" aria-live="polite" hidden>
+              <strong>Thank you!</strong> Your note has been received by our boutique demo team. We'll respond within 24 hours.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-monogram" aria-hidden="true">S</span>
+          <span class="brand-text">
+            <span class="brand-name">Sahara Boutique</span>
+            <span class="brand-tagline">Atelier &amp; Couture</span>
+          </span>
+        </a>
+        <p class="footer-about">
+          Elegant pastel silhouettes in silk, cotton mulmul, organza, and satin. Thoughtfully curated for timeless femininity.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><button type="button" class="footer-cat-link" data-category="Sarees">Sarees</button></li>
+          <li><button type="button" class="footer-cat-link" data-category="Kurtis">Kurtis</button></li>
+          <li><button type="button" class="footer-cat-link" data-category="Lehengas">Lehengas</button></li>
+          <li><button type="button" class="footer-cat-link" data-category="Western Dresses">Western Dresses</button></li>
+          <li><button type="button" class="footer-cat-link" data-category="Anarkali Suits">Anarkali Suits</button></li>
+          <li><button type="button" class="footer-cat-link" data-category="Bridal & Festive">Bridal &amp; Festive</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Join the Blush Letter</h4>
+        <p>First look at seasonal pastel drops &amp; styling notes.</p>
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input
+            type="email"
+            id="newsletterEmail"
+            placeholder="Your email address"
+            required
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p class="newsletter-msg" id="newsletterMsg" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Sahara Boutique. All sample products &amp; prices shown are for demonstration only — no real payments are processed.</p>
+      <a href="#home" class="back-to-top" aria-label="Back to top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden></div>
+  <div
+    class="modal product-modal"
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProductName"
+    hidden
+  >
+    <button type="button" class="modal-close-btn" id="productModalClose" aria-label="Close product details">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="product-modal-body" id="productModalBody">
+      <!-- Populated dynamically by app.js -->
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside
+    class="side-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
+      <div>
+        <h2 id="cartDrawerTitle">Shopping Bag</h2>
+        <span class="drawer-sub" id="cartSubCount">0 items</span>
+      </div>
+      <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="Close shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgress">
+      <p id="shippingProgressText">Add ₹2,999 more for complimentary shipping</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Populated dynamically by app.js -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="summary-line">
+        <span>Total MRP</span>
+        <span id="cartMrp">₹0</span>
+      </div>
+      <div class="summary-line discount-line">
+        <span>Boutique Discount</span>
+        <span id="cartDiscount">−₹0</span>
+      </div>
+      <div class="summary-line">
+        <span>Shipping</span>
+        <span id="cartShipping">₹0</span>
+      </div>
+      <div class="summary-line total">
+        <span>Estimated Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <p class="savings-pill" id="cartSavingsPill" hidden></p>
+      <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">
+        Proceed to Demo Checkout
+      </button>
+      <p class="demo-checkout-hint">Inclusive of sample taxes · No real payment is processed.</p>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlistBackdrop" hidden></div>
+  <aside
+    class="side-drawer"
+    id="wishlistDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wishlistDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
+      <div>
+        <h2 id="wishlistDrawerTitle">Saved Favorites</h2>
+        <span class="drawer-sub" id="wishlistSubCount">0 items</span>
+      </div>
+      <button type="button" class="icon-btn" id="wishlistCloseBtn" aria-label="Close wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer">
+      <!-- Populated dynamically by app.js -->
+    </div>
+  </aside>
+
+  <!-- Demo Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop" hidden></div>
+  <div
+    class="modal checkout-modal"
+    id="checkoutModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+    hidden
+  >
+    <button type="button" class="modal-close-btn" id="checkoutModalClose" aria-label="Close checkout">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div id="checkoutContent">
+      <!-- Populated dynamically by app.js -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
